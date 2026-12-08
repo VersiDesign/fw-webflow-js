@@ -308,19 +308,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function updateCartDataField() {
-      var cart = getCart();
-      var cartDataField = document.querySelector('.cart-data');
+      const cart = getCart();
+      const cartDataField = document.querySelector('.cart-data');
 
       if (!cartDataField) return;
 
-      var summary = '<br><br>' + cart.map(function (item) {
-        return [
-          item.name,
-          'Quantity: ' + (item.quantity || 'Not specified'),
-          'Brand: ' + item.brand,
-          'SKU: ' + item.sku
-        ].join('<br>');
-      }).join('<br><br>') + '<br><br>';
+      const summary = cart.map(item =>
+        `${item.name}
+Quantity: ${item.quantity || 'Not specified'}
+Brand: ${item.brand}
+SKU: ${item.sku}`
+      ).join('\n\n');
 
       cartDataField.value = summary;
     }
